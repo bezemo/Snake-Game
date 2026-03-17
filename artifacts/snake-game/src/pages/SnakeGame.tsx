@@ -105,28 +105,30 @@ export default function SnakeGame() {
     }
 
     // Draw food with glow and pulse
-    const pulse = Math.sin(pulseRef.current) * 0.3 + 0.7;
+    const pulse = Math.sin(pulseRef.current) * 0.25 + 0.75;
     const foodX = food.x * CELL_SIZE + CELL_SIZE / 2;
     const foodY = food.y * CELL_SIZE + CELL_SIZE / 2;
+    const glowR = Math.max(1, CELL_SIZE * 1.4 * pulse);
+    const foodR = Math.max(1, CELL_SIZE * 0.4 * pulse);
 
     ctx.save();
-    const glowGrad = ctx.createRadialGradient(foodX, foodY, 0, foodX, foodY, CELL_SIZE * 1.5 * pulse);
+    const glowGrad = ctx.createRadialGradient(foodX, foodY, 0, foodX, foodY, glowR);
     glowGrad.addColorStop(0, "rgba(255, 80, 80, 0.4)");
     glowGrad.addColorStop(1, "rgba(255, 80, 80, 0)");
     ctx.fillStyle = glowGrad;
     ctx.beginPath();
-    ctx.arc(foodX, foodY, CELL_SIZE * 1.5 * pulse, 0, Math.PI * 2);
+    ctx.arc(foodX, foodY, glowR, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.shadowColor = "#ff4444";
     ctx.shadowBlur = 16;
-    const foodGrad = ctx.createRadialGradient(foodX - 3, foodY - 3, 1, foodX, foodY, CELL_SIZE * 0.45 * pulse);
+    const foodGrad = ctx.createRadialGradient(foodX - 2, foodY - 2, 0, foodX, foodY, foodR);
     foodGrad.addColorStop(0, "#ff9999");
     foodGrad.addColorStop(0.5, "#ff3333");
     foodGrad.addColorStop(1, "#cc0000");
     ctx.fillStyle = foodGrad;
     ctx.beginPath();
-    ctx.arc(foodX, foodY, CELL_SIZE * 0.42 * pulse, 0, Math.PI * 2);
+    ctx.arc(foodX, foodY, foodR, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
