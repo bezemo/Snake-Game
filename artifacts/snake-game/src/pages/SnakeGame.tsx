@@ -182,19 +182,23 @@ export default function SnakeGame() {
       const octx = overlay.getContext("2d");
       if (octx) {
         octx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
-        particlesRef.current = particlesRef.current.filter((p) => p.life > 0);
         for (const p of particlesRef.current) {
           p.x += p.vx;
           p.y += p.vy;
           p.vy += 0.12;
           p.life -= 0.03;
+        }
+        particlesRef.current = particlesRef.current.filter((p) => p.life > 0);
+        for (const p of particlesRef.current) {
+          const t = Math.max(0, p.life / p.maxLife);
+          const r = Math.max(0.01, p.size * t);
           octx.save();
-          octx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          octx.globalAlpha = t;
           octx.shadowColor = p.color;
           octx.shadowBlur = 8;
           octx.fillStyle = p.color;
           octx.beginPath();
-          octx.arc(p.x, p.y, p.size * (p.life / p.maxLife), 0, Math.PI * 2);
+          octx.arc(p.x, p.y, r, 0, Math.PI * 2);
           octx.fill();
           octx.restore();
         }
