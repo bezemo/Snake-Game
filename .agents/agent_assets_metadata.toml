@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "aMqjdMhs59JSgNrsPWxY1"
+uri = "file://README.md"
+type = "text"
+title = "README.md — Snake Game"
